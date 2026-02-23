@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Кодировщик Видео/Фото</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #1e1e1e;
+    color: #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px;
+  }
+  input, button, textarea {
+    margin: 10px 0;
+  }
+  textarea {
+    width: 90%;
+    height: 200px;
+    background-color: #2c2c2c;
+    color: #f0f0f0;
+    border: 1px solid #555;
+    padding: 10px;
+    resize: none;
+  }
+</style>
+</head>
+<body>
+<h1>Кодировщик Видео/Фото</h1>
+
+<input type="file" id="fileInput" accept="image/*,video/*">
+<button onclick="encodeFile()">Закодировать</button>
+
+<h2>Base64 результат:</h2>
+<textarea id="result" readonly></textarea>
+
+<script>
+function encodeFile() {
+    const fileInput = document.getElementById('fileInput');
+    const file = fileInput.files[0];
+    const resultArea = document.getElementById('result');
+
+    if (!file) {
+        alert("Пожалуйста, выберите файл.");
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        resultArea.value = e.target.result;
+    };
+
+    // Считываем файл как DataURL (Base64)
+    reader.readAsDataURL(file);
+}
+</script>
+</body>
+</html>
